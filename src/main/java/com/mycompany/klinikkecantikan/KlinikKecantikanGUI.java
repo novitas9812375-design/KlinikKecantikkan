@@ -11,7 +11,8 @@ import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
-
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 public class KlinikKecantikanGUI extends Application {
 
     private static final String BTN = "-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;";
@@ -153,7 +154,14 @@ public class KlinikKecantikanGUI extends Application {
         Button btnSemua = new Button("Lihat Semua");
         Button btnLog = new Button("Lihat Log");
         Button btnSimpan = new Button("Simpan Data");
-        Button[] menu = {btnSemua, btnLog, btnSimpan};
+        Button btnForm = new Button("Form Perawatan");
+
+        btnForm.setOnAction(e -> {
+        bukaFormPerawatan();
+        btnSemua.fire();
+});
+
+        Button[] menu = {btnSemua, btnLog, btnSimpan, btnForm};
         VBox sidebar = new VBox(8);
         sidebar.setPadding(new Insets(15));
         sidebar.setPrefWidth(160);
@@ -371,4 +379,36 @@ public class KlinikKecantikanGUI extends Application {
     public static void main(String[] args) {
         launch(args);
     }
+private void bukaFormPerawatan() {
+    try {
+        FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/FormPerawatan.fxml"));
+
+        Parent root = loader.load();
+
+        FormPerawatanController controller =
+                loader.getController();
+
+        controller.setPenyimpan(perawatan -> {
+            if (jumlah >= daftar.length) {
+                daftar = java.util.Arrays.copyOf(
+                        daftar, daftar.length + 10);
+            }
+
+            daftar[jumlah++] = perawatan;
+        });
+
+        Stage formStage = new Stage();
+        formStage.setTitle("Form Perawatan Klinik Glow");
+        formStage.setScene(new Scene(root));
+        formStage.showAndWait();
+
+    } catch (Exception e) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Kesalahan");
+        alert.setContentText(
+                "Gagal membuka form: " + e.getMessage());
+        alert.showAndWait();
+    }
+}
 }

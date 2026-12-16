@@ -8,7 +8,9 @@ public abstract class Perawatan implements Serializable {
     private String nama;
     private int harga;
     private int durasiMenit;
-
+    private java.time.LocalDate tanggalPerawatan;
+    private String deskripsi;
+    private boolean tersedia = true;
     private static int totalPerawatan = 0;
 
     public Perawatan(String nama, int harga, int durasiMenit) {
@@ -76,4 +78,27 @@ public abstract class Perawatan implements Serializable {
         return String.format("[%s] %s | Rp %s | %d menit",
                 kategori, getNama(), hargaTeks, getDurasiMenit());
     }
+public java.time.LocalDate getTanggalPerawatan() {
+    return tanggalPerawatan;
+}
+
+public void setTanggalPerawatan(java.time.LocalDate tanggalPerawatan) {
+    this.tanggalPerawatan = tanggalPerawatan;
+}
+
+public String getDeskripsi() {
+    return deskripsi;
+}
+
+public void setDeskripsi(String deskripsi) {
+    this.deskripsi = deskripsi;
+}
+
+public boolean isTersedia() {
+    return tersedia;
+}
+
+public void setTersedia(boolean tersedia) {
+    this.tersedia = tersedia;
+}
 }

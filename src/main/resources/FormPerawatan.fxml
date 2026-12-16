@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.mycompany.klinikkecantikan.FormPerawatanController"
+      spacing="10" prefWidth="450">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="FORM PERAWATAN KLINIK GLOW"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Label text="Jenis Perawatan"/>
+    <ComboBox fx:id="cmbJenis" prefWidth="410"/>
+
+    <Label text="Nama Perawatan"/>
+    <TextField fx:id="txtNama"/>
+
+    <Label text="Harga (Rp)"/>
+    <TextField fx:id="txtHarga"/>
+
+    <Label text="Durasi (menit)"/>
+    <TextField fx:id="txtDurasi"/>
+
+    <Label text="Tanggal Perawatan"/>
+    <DatePicker fx:id="dpTanggal"/>
+
+    <Label text="Deskripsi"/>
+    <TextArea fx:id="txtDeskripsi" prefRowCount="3"/>
+
+    <CheckBox fx:id="chkTersedia"
+              text="Perawatan tersedia" selected="true"/>
+
+    <HBox spacing="10">
+        <Button text="Simpan" onAction="#handleSimpan"/>
+        <Button text="Reset" onAction="#handleReset"/>
+    </HBox>
+
+</VBox>
