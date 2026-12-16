@@ -1,8 +1,10 @@
 package com.mycompany.klinikkecantikan;
+import java.io.Serializable;
 
 import java.util.Locale;
 
-public abstract class Perawatan {
+public abstract class Perawatan implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nama;
     private int harga;
     private int durasiMenit;
@@ -66,4 +68,5 @@ public abstract class Perawatan {
     }
 
     public abstract void hitungBiayaTambahan();
+        public static void setTotalPerawatan(int n) { totalPerawatan = n; }
 }

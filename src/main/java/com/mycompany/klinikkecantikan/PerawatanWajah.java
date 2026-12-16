@@ -1,6 +1,7 @@
 package com.mycompany.klinikkecantikan;
 
 public class PerawatanWajah extends Perawatan implements DapatDijadwalkan, DapatDiberiDiskon {
+        private static final long serialVersionUID = 1L;
     private String jenisKulit;
 
     public PerawatanWajah(String nama, int harga, int durasiMenit, String jenisKulit) {

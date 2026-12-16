@@ -1,8 +1,11 @@
 package com.mycompany.klinikkecantikan;
 
+import java.io.*;
+
 import java.util.Scanner;
 
 public class KlinikKecantikan {
+
     public static void cariPerawatan(String kataKunci, Perawatan[] daftar, int jumlah) {
         System.out.println("Mencari perawatan dengan nama mengandung: \"" + kataKunci + "\"");
         boolean ditemukan = false;
@@ -13,7 +16,9 @@ public class KlinikKecantikan {
                 ditemukan = true;
             }
         }
-        if (!ditemukan) System.out.println("Perawatan tidak ditemukan.");
+        if (!ditemukan) {
+            System.out.println("Perawatan tidak ditemukan.");
+        }
     }
 
     public static void cariPerawatan(int hargaMaksimal, Perawatan[] daftar, int jumlah) {
@@ -26,7 +31,9 @@ public class KlinikKecantikan {
                 ditemukan = true;
             }
         }
-        if (!ditemukan) System.out.println("Perawatan tidak ditemukan.");
+        if (!ditemukan) {
+            System.out.println("Perawatan tidak ditemukan.");
+        }
     }
 
     public static void cariPerawatan(int hargaMin, int hargaMaks, Perawatan[] daftar, int jumlah) {
@@ -41,7 +48,9 @@ public class KlinikKecantikan {
                 ditemukan = true;
             }
         }
-        if (!ditemukan) System.out.println("Perawatan tidak ditemukan.");
+        if (!ditemukan) {
+            System.out.println("Perawatan tidak ditemukan.");
+        }
     }
 
     public static void jalankanFiturInterface(Perawatan perawatan) {
@@ -84,14 +93,16 @@ public class KlinikKecantikan {
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
             Perawatan[] daftarPerawatan = new Perawatan[10];
-            int jumlahPerawatan = 0;
+            int jumlahPerawatan = muatData(daftarPerawatan);
             boolean isRunning = true;
 
-            daftarPerawatan[jumlahPerawatan++] = new PerawatanWajah("Facial Acne Care", 250000, 60, "Berminyak");
-            daftarPerawatan[jumlahPerawatan++] = new PerawatanWajah("Facial Hydrating", 300000, 75, "Kering");
-            daftarPerawatan[jumlahPerawatan++] = new PerawatanTubuh("Body Scrub", 200000, 60, "Seluruh Tubuh");
-            daftarPerawatan[jumlahPerawatan++] = new PerawatanRambut("Hair Spa", 180000, 50, "Keriting");
-            daftarPerawatan[jumlahPerawatan++] = new PerawatanRambut("Creambath", 120000, 45, "Rontok");
+            if (jumlahPerawatan == 0) {
+                daftarPerawatan[jumlahPerawatan++] = new PerawatanWajah("Facial Acne Care", 250000, 60, "Berminyak");
+                daftarPerawatan[jumlahPerawatan++] = new PerawatanWajah("Facial Hydrating", 300000, 75, "Kering");
+                daftarPerawatan[jumlahPerawatan++] = new PerawatanTubuh("Body Scrub", 200000, 60, "Seluruh Tubuh");
+                daftarPerawatan[jumlahPerawatan++] = new PerawatanRambut("Hair Spa", 180000, 50, "Keriting");
+                daftarPerawatan[jumlahPerawatan++] = new PerawatanRambut("Creambath", 120000, 45, "Rontok");
+            }
 
             System.out.println("==============================================");
             System.out.println("   SELAMAT DATANG DI KLINIK KECANTIKAN GLOW   ");
@@ -103,8 +114,10 @@ public class KlinikKecantikan {
                 System.out.println("2. Lihat Daftar Perawatan");
                 System.out.println("3. Cari Perawatan (Fitur Overloading)");
                 System.out.println("4. Simulasi Perawatan (Fitur Dynamic Binding)");
-                System.out.println("5. Keluar");
-                int pilihan = bacaAngka(scanner, "Pilih Menu (1-5): ");
+                System.out.println("5. Baca Log Aktivitas");
+                System.out.println("6. Simpan Data");
+                System.out.println("7. Simpan & Keluar");
+                int pilihan = bacaAngka(scanner, "Pilih Menu (1-7): ");
 
                 switch (pilihan) {
                     case 1 -> {
@@ -124,21 +137,24 @@ public class KlinikKecantikan {
                                 if (jenis == 1) {
                                     System.out.print("Masukkan Jenis Kulit (Berminyak/Kering/Sensitif/dll): ");
                                     String jenisKulit = scanner.nextLine();
-                                    daftarPerawatan[jumlahPerawatan] =
-                                            new PerawatanWajah(nama, harga, durasi, jenisKulit);
+                                    daftarPerawatan[jumlahPerawatan]
+                                            = new PerawatanWajah(nama, harga, durasi, jenisKulit);
+
                                 } else if (jenis == 2) {
                                     System.out.print("Masukkan Area Tubuh: ");
                                     String area = scanner.nextLine();
-                                    daftarPerawatan[jumlahPerawatan] =
-                                            new PerawatanTubuh(nama, harga, durasi, area);
+                                    daftarPerawatan[jumlahPerawatan]
+                                            = new PerawatanTubuh(nama, harga, durasi, area);
                                 } else {
                                     System.out.print("Masukkan Jenis Rambut (Lurus/Keriting/Rontok/dll): ");
                                     String jenisRambut = scanner.nextLine();
-                                    daftarPerawatan[jumlahPerawatan] =
-                                            new PerawatanRambut(nama, harga, durasi, jenisRambut);
+                                    daftarPerawatan[jumlahPerawatan]
+                                            = new PerawatanRambut(nama, harga, durasi, jenisRambut);
                                 }
                                 jumlahPerawatan++;
+                                catatLog("Tambah perawatan: " + nama);
                                 System.out.println("Sukses! Perawatan berhasil ditambahkan.");
+
                             } else {
                                 System.out.println("Jenis perawatan tidak valid.");
                             }
@@ -198,6 +214,7 @@ public class KlinikKecantikan {
                             int nomor = bacaAngka(scanner, "Pilih nomor perawatan: ");
                             if (nomor >= 1 && nomor <= jumlahPerawatan) {
                                 simulasiPerawatan(daftarPerawatan[nomor - 1]);
+                                catatLog("Simulasi: " + daftarPerawatan[nomor - 1].getNama());
                             } else {
                                 System.out.println("Nomor tidak valid.");
                             }
@@ -206,12 +223,85 @@ public class KlinikKecantikan {
                         scanner.nextLine();
                     }
                     case 5 -> {
+                        bacaLog();
+                        System.out.print("Tekan Enter untuk melanjutkan...");
+                        scanner.nextLine();
+                    }
+                    case 6 ->
+                        simpanData(daftarPerawatan, jumlahPerawatan);
+                    case 7 -> {
+                        simpanData(daftarPerawatan, jumlahPerawatan);
                         System.out.println("Terima kasih telah menggunakan Klinik Glow!");
                         isRunning = false;
                     }
-                    default -> System.out.println("Pilihan tidak valid. Silakan masukkan angka 1-5.");
+                    default ->
+                        System.out.println("Pilihan tidak valid. Silakan masukkan angka 1-7.");
                 }
             }
+        }
+    }
+
+    // Menulis log ke file teks
+    public static void catatLog(String aktivitas) {
+        try (FileWriter pipaTulis = new FileWriter("log_klinik.txt", true)) {
+            pipaTulis.write(aktivitas + "\n");
+        } catch (IOException e) {
+            System.out.println("Gagal menulis log: " + e.getMessage());
+        }
+    }
+
+    // Membaca log dari file teks
+    public static void bacaLog() {
+        System.out.println("\n--- Riwayat Log Klinik ---");
+        File f = new File("log_klinik.txt");
+        if (!f.exists()) {
+            System.out.println("Belum ada log.");
+            return;
+        }
+        try {
+            Scanner mesinBaca = new Scanner(f);
+            while (mesinBaca.hasNextLine()) {
+                System.out.println(mesinBaca.nextLine());
+            }
+            mesinBaca.close();
+        } catch (FileNotFoundException e) {
+            System.out.println("Gagal membuka file log.");
+        }
+    }
+
+    // Serialization: simpan objek ke file
+    public static void simpanData(Perawatan[] daftar, int jumlah) {
+        try {
+            ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("data_klinik.dat"));
+            out.writeObject(daftar);
+            out.writeInt(jumlah);
+            out.close();
+            System.out.println("-> [SYSTEM LOG] Data berhasil disimpan (Serialization) ke data_klinik.dat");
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal menyimpan data: " + e.getMessage());
+        }
+    }
+
+    // Deserialization: muat objek dari file
+    public static int muatData(Perawatan[] daftar) {
+        File f = new File("data_klinik.dat");
+        if (!f.exists()) {
+            return 0;
+        }
+        try {
+            ObjectInputStream in = new ObjectInputStream(new FileInputStream(f));
+            Perawatan[] hasil = (Perawatan[]) in.readObject();
+            int jumlah = in.readInt();
+            in.close();
+            for (int i = 0; i < jumlah; i++) {
+                daftar[i] = hasil[i];
+            }
+            Perawatan.setTotalPerawatan(jumlah);
+            System.out.println("-> [SYSTEM LOG] Data berhasil dimuat (Deserialization) dari file.");
+            return jumlah;
+        } catch (Exception e) {
+            System.out.println("-> [SYSTEM ERROR] Gagal memuat data: " + e.getMessage());
+            return 0;
         }
     }
 }
