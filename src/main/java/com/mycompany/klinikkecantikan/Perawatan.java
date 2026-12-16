@@ -69,4 +69,11 @@ public abstract class Perawatan implements Serializable {
 
     public abstract void hitungBiayaTambahan();
         public static void setTotalPerawatan(int n) { totalPerawatan = n; }
+            // Mengembalikan info perawatan dalam bentuk String (untuk ditampilkan di GUI)
+    public String getInfoTeks() {
+        String kategori = getClass().getSimpleName().replace("Perawatan", "");
+        String hargaTeks = String.format("%,d", getHarga()).replace(',', '.');
+        return String.format("[%s] %s | Rp %s | %d menit",
+                kategori, getNama(), hargaTeks, getDurasiMenit());
+    }
 }

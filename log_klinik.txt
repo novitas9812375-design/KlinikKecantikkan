@@ -1,2 +1,5 @@
 Tambah perawatan: Facial Brightening
 Simulasi: Body Scrub
+Login petugas: admin
+Tambah perawatan (GUI): Facial Hydrating
+Logout petugas
