@@ -19,8 +19,10 @@ import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+
 public class KlinikKecantikanGUI extends Application {
 
+    private static final int TAMBAH_KAPASITAS = 10;
     private static final String BTN = "-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;";
     private static final String BTN_HOVER = "-fx-background-color: #1d4ed8; -fx-text-fill: white; -fx-font-weight: bold;";
     private static final String SIDE = "-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b;";
@@ -164,9 +166,9 @@ public class KlinikKecantikanGUI extends Application {
         Button btnForm = new Button("Form Perawatan");
 
         btnForm.setOnAction(e -> {
-        bukaFormPerawatan();
-        btnSemua.fire();
-});
+            bukaFormPerawatan();
+            btnSemua.fire();
+        });
 
         Button[] menu = {btnSemua, btnLog, btnSimpan, btnForm};
         VBox sidebar = new VBox(8);
@@ -386,44 +388,47 @@ public class KlinikKecantikanGUI extends Application {
     public static void main(String[] args) {
         launch(args);
     }
-private void bukaFormPerawatan() {
-    try {
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/com/mycompany/klinikkecantikan/view/FormPerawatan.fxml"));
 
-        Parent root = loader.load();
+    private void bukaFormPerawatan() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/mycompany/klinikkecantikan/view/FormPerawatan.fxml"));
 
-        FormPerawatanController controller =
-                loader.getController();
+            Parent root = loader.load();
 
-        controller.setPenyimpan(perawatan -> {
-    Klinik validasi = new Klinik();
+            FormPerawatanController controller
+                    = loader.getController();
 
-    for (int i = 0; i < jumlah; i++) {
-        validasi.tambah(daftar[i]);
+            controller.setPenyimpan(this::tambahPerawatan);
+
+            Stage formStage = new Stage();
+            formStage.setTitle("Form Perawatan Klinik Glow");
+            formStage.setScene(new Scene(root));
+            formStage.showAndWait();
+
+        } catch (Exception e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Kesalahan");
+            alert.setContentText(
+                    "Gagal membuka form: " + e.getMessage());
+            alert.showAndWait();
+        }
     }
 
-    validasi.tambah(perawatan);
+    private void tambahPerawatan(Perawatan perawatan) {
+        Klinik validasi = new Klinik();
 
-    if (jumlah >= daftar.length) {
-        daftar = java.util.Arrays.copyOf(
-                daftar, daftar.length + 10);
+        for (int i = 0; i < jumlah; i++) {
+            validasi.tambah(daftar[i]);
+        }
+
+        validasi.tambah(perawatan);
+
+        if (jumlah >= daftar.length) {
+            daftar = java.util.Arrays.copyOf(
+                    daftar, daftar.length + TAMBAH_KAPASITAS);
+        }
+
+        daftar[jumlah++] = perawatan;
     }
-
-    daftar[jumlah++] = perawatan;
-});
-
-        Stage formStage = new Stage();
-        formStage.setTitle("Form Perawatan Klinik Glow");
-        formStage.setScene(new Scene(root));
-        formStage.showAndWait();
-
-    } catch (Exception e) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Kesalahan");
-        alert.setContentText(
-                "Gagal membuka form: " + e.getMessage());
-        alert.showAndWait();
-    }
-}
 }
