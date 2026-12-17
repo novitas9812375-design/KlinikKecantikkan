@@ -2,7 +2,7 @@ package com.mycompany.klinikkecantikan.model;
 import java.io.Serializable;
 
 import java.util.Locale;
-
+/** Class dasar untuk data perawatan klinik.*/
 public abstract class Perawatan implements Serializable {
     private static final long serialVersionUID = 1L;
     private static final int MIN_DURASI = 5;
@@ -42,7 +42,7 @@ public abstract class Perawatan implements Serializable {
         this.harga = harga;
         }
     
-
+/** Memvalidasi durasi perawatan dalam menit */
     public void setDurasiMenit(int durasiMenit) {
         if (durasiMenit >= MIN_DURASI && durasiMenit <= MAX_DURASI) {
             this.durasiMenit = durasiMenit;
