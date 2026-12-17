@@ -1,5 +1,11 @@
 package com.mycompany.klinikkecantikan;
 
+import com.mycompany.klinikkecantikan.model.DapatDijadwalkan;
+import com.mycompany.klinikkecantikan.model.DapatDiberiDiskon;
+import com.mycompany.klinikkecantikan.model.PerawatanRambut;
+import com.mycompany.klinikkecantikan.model.PerawatanTubuh;
+import com.mycompany.klinikkecantikan.model.PerawatanWajah;
+import com.mycompany.klinikkecantikan.model.Perawatan;
 import java.io.*;
 
 import java.util.Scanner;

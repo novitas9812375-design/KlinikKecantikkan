@@ -1,5 +1,9 @@
-package com.mycompany.klinikkecantikan;
+package com.mycompany.klinikkecantikan.controller;
 
+import com.mycompany.klinikkecantikan.model.PerawatanRambut;
+import com.mycompany.klinikkecantikan.model.PerawatanTubuh;
+import com.mycompany.klinikkecantikan.model.PerawatanWajah;
+import com.mycompany.klinikkecantikan.model.Perawatan;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.function.Consumer;

@@ -1,4 +1,6 @@
-package com.mycompany.klinikkecantikan;
+package com.mycompany.klinikkecantikan.model;
+
+import com.mycompany.klinikkecantikan.model.Perawatan;
 
 public class PerawatanTubuh extends Perawatan implements DapatDijadwalkan {
         private static final long serialVersionUID = 1L;

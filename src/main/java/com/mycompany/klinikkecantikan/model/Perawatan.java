@@ -1,10 +1,12 @@
-package com.mycompany.klinikkecantikan;
+package com.mycompany.klinikkecantikan.model;
 import java.io.Serializable;
 
 import java.util.Locale;
 
 public abstract class Perawatan implements Serializable {
     private static final long serialVersionUID = 1L;
+    private static final int MIN_DURASI = 5;
+    private static final int MAX_DURASI = 240;
     private String nama;
     private int harga;
     private int durasiMenit;
@@ -33,19 +35,19 @@ public abstract class Perawatan implements Serializable {
     }
 
     public void setHarga(int harga) {
-        if (harga > 0) {
-            this.harga = harga;
-        } else {
-            System.out.println("Harga harus lebih dari 0, diset ke Rp 10.000.");
-            this.harga = 10000;
+        if (harga <= 0) {
+            throw new
+    IllegalArgumentException("Harga harus lebih dari 0") ;
         }
-    }
+        this.harga = harga;
+        }
+    
 
     public void setDurasiMenit(int durasiMenit) {
-        if (durasiMenit >= 5 && durasiMenit <= 240) {
+        if (durasiMenit >= MIN_DURASI && durasiMenit <= MAX_DURASI) {
             this.durasiMenit = durasiMenit;
         } else {
-            System.out.println("Durasi harus 5-240 menit, diset ke 30 menit.");
+           System.out.println("Durasi harus " + MIN_DURASI + "-" + MAX_DURASI + " menit, diset ke 30 menit.");
             this.durasiMenit = 30;
         }
     }

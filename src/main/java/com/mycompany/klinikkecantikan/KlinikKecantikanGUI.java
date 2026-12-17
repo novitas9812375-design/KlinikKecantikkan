@@ -1,5 +1,11 @@
 package com.mycompany.klinikkecantikan;
 
+import com.mycompany.klinikkecantikan.controller.FormPerawatanController;
+import com.mycompany.klinikkecantikan.model.PerawatanRambut;
+import com.mycompany.klinikkecantikan.model.PerawatanTubuh;
+import com.mycompany.klinikkecantikan.model.PerawatanWajah;
+import com.mycompany.klinikkecantikan.model.Perawatan;
+import com.mycompany.klinikkecantikan.model.Klinik;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;
@@ -22,6 +28,7 @@ public class KlinikKecantikanGUI extends Application {
 
     private Perawatan[] daftar = new Perawatan[10];
     private int jumlah = 0;
+    private final Klinik klinik = new Klinik();
 
     private Stage stage;
     private Scene sceneLogin;
@@ -382,7 +389,7 @@ public class KlinikKecantikanGUI extends Application {
 private void bukaFormPerawatan() {
     try {
         FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/FormPerawatan.fxml"));
+                getClass().getResource("/com/mycompany/klinikkecantikan/view/FormPerawatan.fxml"));
 
         Parent root = loader.load();
 
@@ -390,13 +397,21 @@ private void bukaFormPerawatan() {
                 loader.getController();
 
         controller.setPenyimpan(perawatan -> {
-            if (jumlah >= daftar.length) {
-                daftar = java.util.Arrays.copyOf(
-                        daftar, daftar.length + 10);
-            }
+    Klinik validasi = new Klinik();
 
-            daftar[jumlah++] = perawatan;
-        });
+    for (int i = 0; i < jumlah; i++) {
+        validasi.tambah(daftar[i]);
+    }
+
+    validasi.tambah(perawatan);
+
+    if (jumlah >= daftar.length) {
+        daftar = java.util.Arrays.copyOf(
+                daftar, daftar.length + 10);
+    }
+
+    daftar[jumlah++] = perawatan;
+});
 
         Stage formStage = new Stage();
         formStage.setTitle("Form Perawatan Klinik Glow");
